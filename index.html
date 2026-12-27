@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HostForge: host a Minecraft server on your phone</title>
+<meta name="description" content="HostForge runs a Java or Bedrock world on your Android phone. Friends join from anywhere with an address and a port. No PC and no router setup.">
+<link rel="canonical" href="https://www.playhostforge.com/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="HostForge: host a Minecraft server on your phone">
+<meta property="og:description" content="Run a Java or Bedrock world on your Android phone and play with friends anywhere.">
+<meta property="og:image" content="https://www.playhostforge.com/img/share.png">
+<meta property="og:url" content="https://www.playhostforge.com/">
+<meta name="theme-color" content="#141614">
+<style>
+@font-face{font-family:VT323;src:url(fonts/VT323-Regular.ttf);font-display:swap}
+@font-face{font-family:"Press Start 2P";src:url(fonts/PressStart2P-Regular.ttf);font-display:swap}
+:root{--bg:#141614;--panel:#1f221f;--slot:#0d0f0d;--line:#3a3f3a;--text:#f1f3ee;--soft:#b4bab0;--green:#55ff55;--btn:#1f8a1f;--lit:#58c858;--dark:#0f4f0f;--gold:#ffb52e;--aqua:#5fe9e6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--aqua)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font:16px/1 "Press Start 2P",monospace}
+.logo img{width:40px;height:40px;display:block}
+.logo b{color:var(--green);font-weight:400}
+nav{margin-left:auto;display:flex;gap:22px}
+nav a{color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--text)}
+h1,h2{line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;margin-bottom:14px}
+h3{font-size:1.1rem;margin-bottom:4px}
+p{max-width:62ch}
+.soft{color:var(--soft)}
+.hero{padding:44px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero p{font-size:1.15rem;margin:20px 0 28px;color:var(--soft)}
+.btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font:26px/1 VT323,monospace;padding:15px 24px 17px;border:4px solid;border-color:var(--lit) var(--dark) var(--dark) var(--lit)}
+.btn:hover{background:#26a026}
+.btn:active{border-color:var(--dark) var(--lit) var(--lit) var(--dark)}
+.note{font-size:.93rem!important;margin:14px 0 0!important}
+.shot{display:block;width:100%;height:auto;border:4px solid var(--line)}
+.hero .shot{max-width:330px;margin:0 auto}
+section{padding:64px 0;border-top:4px solid #232723}
+.join{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.steps{list-style:none;padding:0;margin-top:22px;display:grid;gap:18px}
+.form{background:var(--panel);border:4px solid var(--line);padding:26px;font:24px/1.2 VT323,monospace}
+.form dt{color:var(--soft);margin-bottom:6px}
+.form dd{margin:0 0 18px;background:var(--slot);border:3px solid var(--line);padding:10px 14px;color:var(--green);overflow-wrap:anywhere}
+.form dd:last-child{margin-bottom:0;color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ed{background:var(--panel);border:4px solid var(--line);padding:26px}
+.ed ul{padding-left:20px;margin-top:10px;color:var(--soft)}
+.ed li{margin:6px 0}
+figure figcaption{margin-top:12px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:540px;background:var(--panel);border:4px solid var(--line)}
+th,td{text-align:left;padding:13px 16px;border-bottom:2px solid var(--line);vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{color:var(--soft);font-weight:600}
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.08rem}
+details p{margin-top:10px;color:var(--soft)}
+footer{border-top:4px solid #232723;padding:36px 0 48px;color:var(--soft);font-size:.92rem}
+footer p+p{margin-top:12px}
+@media(max-width:820px){
+ .hero .wrap,.join,.two{grid-template-columns:1fr;gap:36px}
+ .hero{padding:20px 0 52px}section{padding:48px 0}
+ nav{gap:16px}nav .opt{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="/"><img src="img/icon.png" alt="" width="40" height="40"><span>HOST<b>FORGE</b></span></a>
+ <nav><a class="opt" href="#join">How to join</a><a class="opt" href="#plans">Plans</a><a href="https://discord.gg/4Dhpatnf2X">Discord</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+ <div>
+  <h1>Your phone is the server.</h1>
+  <p>HostForge runs a Java or Bedrock Minecraft world on your Android phone. Friends join from anywhere, with no PC to leave on and no router to set up.</p>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.freerealm.bedrockhost">Get it on Google Play</a>
+  <p class="note">The Free plan shows ads. Every player needs their own copy of Minecraft.</p>
+ </div>
+ <img class="shot" src="img/create.webp" width="640" height="1308" alt="Creating a world in HostForge: name, version, game mode and difficulty">
+</div></div>
+
+<section id="join"><div class="wrap join">
+ <div>
+  <h2>Friends type this and they're in</h2>
+  <p class="soft">When your world is online, HostForge shows its address and port. Send them to your friends.</p>
+  <ul class="steps">
+   <li><h3>Bedrock on phones and PC</h3><p class="soft">Play, then Servers, then Add Server. Enter the address and the port.</p></li>
+   <li><h3>Java Edition</h3><p class="soft">Multiplayer, then Add Server. Enter both together, like playhostforge.com:20000.</p></li>
+   <li><h3>Consoles</h3><p class="soft">These may need a friend invite or a DNS step. The guide in the app explains each one.</p></li>
+  </ul>
+ </div>
+ <dl class="form"><dt>Server name</dt><dd style="color:var(--text)">Friends SMP</dd><dt>Server address</dt><dd>playhostforge.com</dd><dt>Port (yours is shown in the app)</dt><dd>20000</dd></dl>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Java or Bedrock</h2>
+ <p class="soft" style="margin-bottom:26px">You choose when you create the world. Java players join Java worlds, and Bedrock players join Bedrock worlds.</p>
+ <div class="two">
+  <div class="ed"><h3>Java worlds</h3><ul><li>Friends on PC and Mac, Java Edition 1.21 to 26.4</li><li>Data packs and resource packs on every plan</li><li>Mods that need Fabric or Forge do not run</li></ul></div>
+  <div class="ed"><h3>Bedrock worlds</h3><ul><li>Friends on phones, PC and consoles, Bedrock 1.26.x</li><li>Shows up under LAN Games on the same Wi-Fi</li><li>Packs, add-ons and shaders on paid plans</li></ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Run it from the same app</h2>
+ <p class="soft" style="margin-bottom:26px">Read chat and type commands in the live console, decide who can join, back up the world and schedule restarts.</p>
+ <div class="two">
+  <figure><img class="shot" src="img/rules.webp" alt="Game rules in HostForge, such as PvP combat and keep inventory" loading="lazy"><figcaption>Switch game rules without editing files.</figcaption></figure>
+  <figure><img class="shot" src="img/packs.webp" alt="Searching for add-ons in HostForge" loading="lazy"><figcaption>Find add-ons that fit your world's version.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+ <h2>Plans</h2>
+ <p class="soft" style="margin-bottom:22px">Paid plans are monthly or yearly subscriptions through Google Play, shown in your local currency.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Plan</th><th>Worlds</th><th>Players</th><th>What you get</th></tr></thead>
+  <tbody>
+   <tr><th>Free</th><td>1</td><td>Up to 3</td><td>Ads, with one short video each time you start your server</td></tr>
+   <tr><th>Iron</th><td>3</td><td>10</td><td>No ads, Bedrock resource and behavior packs</td></tr>
+   <tr><th>Diamond</th><td>10</td><td>25</td><td>No ads, Bedrock packs, add-ons and shaders</td></tr>
+   <tr><th>Netherite</th><td>Unlimited</td><td>50</td><td>No ads, Bedrock packs, add-ons and shaders</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Good to know</h2>
+ <details><summary>Does my phone have to stay on?</summary><p>Yes. The world runs on your phone, so it is online while the phone is on, connected and hosting. Keep it charging for long sessions.</p></details>
+ <details><summary>Is this Mojang's server software?</summary><p>No. HostForge has its own server engine that follows how the game behaves. Some details still differ from the official servers.</p></details>
+ <details><summary>Can Java and Bedrock players share a world?</summary><p>No. Each world is for one edition.</p></details>
+ <details><summary>Can I keep strangers out?</summary><p>Yes. Turn on the allowlist and only the players you add can join.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p><a href="https://playhostforge.com/privacy">Privacy policy</a> &nbsp; <a href="https://discord.gg/4Dhpatnf2X">Discord</a> &nbsp; <a href="mailto:ukiyolabz@gmail.com">ukiyolabz@gmail.com</a></p>
+ <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+ <p>HostForge is an independent app made by The Overlord, who is solely responsible for it and for any purchases in it. Minecraft is a trademark of Mojang Studios.</p>
+</div></footer>
+</body></html>
